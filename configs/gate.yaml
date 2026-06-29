@@ -1,0 +1,38 @@
+project_name: "HALO v2"
+name: "gate"
+
+audio:
+  sample_rate: 16000
+  window_seconds: 1.5
+  n_mels: 32
+  frame_ms: 25.0
+  hop_ms: 10.0
+  target_frames: 48
+  window_mode: "best"
+
+model:
+  name: "gate_cnn"
+  num_classes: 2
+  class_names: ["not_cry", "cry"]
+  in_channels: 1
+  base_channels: 16
+  dropout: 0.2
+
+train:
+  batch_size: 32
+  epochs: 30
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  seed: 42
+  patience: 8
+  label_smoothing: 0.0
+  augment: true
+  num_workers: 0
+  
+paths:
+  train_manifest: "data/gate/splits/train.csv"
+  val_manifest: "data/gate/splits/val.csv"
+  test_manifest: "data/gate/splits/test.csv"
+  checkpoint_dir: "artifacts/gate/checkpoints"
+  export_dir: "artifacts/gate/exports"
+  report_dir: "artifacts/gate/reports"

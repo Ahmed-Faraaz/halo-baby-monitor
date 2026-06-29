@@ -1,0 +1,9 @@
+project_name: "HALO v2"
+
+pipeline:
+  gate_threshold: 0.70
+  trigger_label: "cry"
+
+paths:
+  gate_config: "configs/gate.yaml"
+  classifier_config: "configs/classifier.yaml"

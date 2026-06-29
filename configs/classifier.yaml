@@ -1,0 +1,38 @@
+project_name: "HALO_v2"
+name: "classifier"
+
+audio:
+  sample_rate: 16000
+  window_seconds: 4.0
+  n_mels: 80 #80 leads to 50.46
+  frame_ms: 25.0
+  hop_ms: 10.0
+  target_frames: 96
+  window_mode: "best"
+
+model:
+  name: "cry_classifier"
+  num_classes: 3
+  class_names: [ "discomfort", "hungry", "tired"]
+  in_channels: 1
+  base_channels: 16
+  dropout: 0.4
+
+train:
+  batch_size: 6
+  epochs: 60
+  learning_rate: 0.0001
+  weight_decay: 0.0001
+  seed: 42
+  patience: 15
+  label_smoothing: 0.05 
+  augment: true
+  num_workers: 0
+
+paths:
+  train_manifest: "data/classifier/splits/train.csv"
+  val_manifest: "data/classifier/splits/val.csv"
+  test_manifest: "data/classifier/splits/test.csv"
+  checkpoint_dir: "artifacts/classifier/checkpoints"
+  export_dir: "artifacts/classifier/exports"
+  report_dir: "artifacts/classifier/reports"
